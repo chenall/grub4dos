@@ -6852,6 +6852,7 @@ uuid_func (char *argument, int flags)
       unsigned long type, entry1, ext_offset1;
 		int bsd_part = 0xff;
 		int pc_slice = 0xff;
+		char pc_slice_str[5];
 
 //		if ((drive > 10 && drive < 0x80) || (drive > (*((char *)0x475) + 0x80) && drive < 0x9f))
 //			continue;
@@ -6912,6 +6913,9 @@ yyyyy:
 qqqqqq:
 				bsd_part = (part >> 8) & 0xFF;
 				pc_slice = part >> 16;
+				pc_slice_str[0] = '\0';
+				if (pc_slice != 0xff)
+					grub_sprintf (pc_slice_str, ",%d", pc_slice);
 			if (errnum != ERR_FSYS_MOUNT && fsys_type < NUM_FSYS)
 			{
 				grub_memset(uuid_found, 0, 256);
@@ -6923,7 +6927,7 @@ qqqqqq:
                       if (! *arg)
                         {
 						if (drive < 0x9f)
-						  grub_printf ("(%s%d%c%d%c%c):", ((drive<0x80)?"fd":"hd"),((drive<0x80)?drive:(drive-0x80)), ((pc_slice==0xff)?'\0':','),((pc_slice==0xff)? '\0' :pc_slice), ((bsd_part == 0xFF) ? '\0' : ','), ((bsd_part == 0xFF) ? '\0' : (bsd_part + 'a')));//2024-01-12 支持10个以上的分区
+						  grub_printf ("(%s%d%s%c%c):", ((drive<0x80)?"fd":"hd"),((drive<0x80)?drive:(drive-0x80)), pc_slice_str, ((bsd_part == 0xFF) ? '\0' : ','), ((bsd_part == 0xFF) ? '\0' : (bsd_part + 'a')));//2024-01-12 支持10个以上的分区
 						else
 						  grub_printf ("(0x%x):", drive);
 
@@ -6934,7 +6938,7 @@ qqqqqq:
                       else if (substring((char*)uuid_found,arg,1) == 0)
                         {
                          if (drive < 0x9f)
-                           grub_sprintf(root_found,"(%s%d%c%d%c%c)", ((drive<0x80)?"fd":"hd"),((drive<0x80)?drive:(drive-0x80)), ((pc_slice==0xff)?'\0':','),((pc_slice==0xff)? '\0' :pc_slice), ((bsd_part == 0xFF) ? '\0' : ','), ((bsd_part == 0xFF) ? '\0' : (bsd_part + 'a')));//2024-01-12 支持10个以上的分区
+                           grub_sprintf(root_found,"(%s%d%s%c%c)", ((drive<0x80)?"fd":"hd"),((drive<0x80)?drive:(drive-0x80)), pc_slice_str, ((bsd_part == 0xFF) ? '\0' : ','), ((bsd_part == 0xFF) ? '\0' : (bsd_part + 'a')));//2024-01-12 支持10个以上的分区
                          else
                            grub_sprintf(root_found, "(0x%x):", drive);
                          goto found;
