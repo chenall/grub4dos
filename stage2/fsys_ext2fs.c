@@ -421,7 +421,7 @@ struct ext4_extent_header
 #define S_ISREG(m)      (((m) & S_IFMT) == S_IFREG)
 #define S_ISDIR(m)      (((m) & S_IFMT) == S_IFDIR)
 
-#define linkbuf ((char *)(FSYS_BUF - PATH_MAX))	/* buffer for following symbolic links */
+// #define linkbuf ((char *)(FSYS_BUF - PATH_MAX))	/* buffer for following symbolic links */
 /* include/asm-i386/bitops.h */
 /*
  * ffz = Find First Zero in word. Undefined if no zero exists,
@@ -832,7 +832,7 @@ ext2fs_dir (char *dirname)
   struct ext4_group_desc *ext4_gdp;
   struct ext2_inode *raw_inode;	/* inode info corresponding to current_ino */
 
-//char linkbuf[PATH_MAX];	/* buffer for following symbolic links */
+static char linkbuf[PATH_MAX];	/* buffer for following symbolic links */
   int link_count = 0;
 
   char *rest;
